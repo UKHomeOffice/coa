@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
         - name: file-vault
-          image: quay.io/ukhomeofficedigital/file-vault:3.3.0@sha256:c33b1ba7b1eabceb4dcc86bfa033af84811cbbc1627a076ec19845cc8a4aafd6
+          image: quay.io/ukhomeofficedigital/file-vault:fcfedf8f384b2e233ab43acb4466952f95640d4e
           imagePullPolicy: Always
           resources:
             limits:
@@ -123,6 +123,18 @@ spec:
             - name: DEBUG
               value: "*"
             {{ end }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
           securityContext:
             runAsNonRoot: true
 
